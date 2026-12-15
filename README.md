@@ -1,33 +1,26 @@
 <img width="1029" height="1029" alt="TDTR_logo" src="https://github.com/user-attachments/assets/9f4bbe46-3c48-441b-b277-7a3bab7e77c8" />
 
-# Terra Diffusion — Terralith compatibility fork
+# Terra Diffusion
 
-A fork of [xandergos/terrain-diffusion-mc](https://github.com/xandergos/terrain-diffusion-mc)
-that adds [Terralith](https://modrinth.com/mod/terralith)'s biomes in worldgen, adds
-temperature-driven snow depth, carves rivers, and places water lakes.
+My fork of [xandergos/terrain-diffusion-mc](https://github.com/xandergos/terrain-diffusion-mc), adding biomes, water, snow and caves as post processed features on top of the diffusion model's terrain
 
 <img width="1914" height="1029" alt="Screenshot 2026-07-31 120407" src="https://github.com/user-attachments/assets/1019878e-d109-4e94-ad13-d6daf8ba3eee" />
 <img width="1914" height="1030" alt="Screenshot 2026-07-31 130154" src="https://github.com/user-attachments/assets/0e8e82ad-c2e5-4873-bf57-95ae1bd0d425" />
 
 Targets **Minecraft 1.21.1**, Fabric and NeoForge.
 
-## What this fork changes
+## What this fork adds
 
-**Terralith biomes generate.** Upstream replaces the biome source and ships its own noise
-settings. This fork maps the model's elevation and climate output onto **86** Terralith
-surface biomes, and pulls Terralith's surface rules in at world load. Details in
-[Terralith compatibility](#terralith-compatibility) below.
+- **Terralith biomes**: 73 surface biomes and 11 cave biomes from Terralith, placed to fit the terrain.
+- **Rivers and lakes**: A hydrology system that adds river systems and lakes that follow the terrain.
+- **Snow mantle**: Snow that gets deeper the colder it is.
+- **Caves**: Cave networks driven by the hydrology system, carved the way water would carve them.
+- **Oceans**: Deeper oceans, with monuments, shipwrecks and ocean ruins adapted to the new depth.
+- **Speed**: Faster generation on Windows GPUs through faster inference with the model.
 
-**Snow mantle creation.** Vanilla lays one snow layer everywhere it snows. Here the depth comes from the terrain model's own temperature: 1–7 layers between −5 °C and −7.5 °C, then a full snow block plus another 1–7 layers down to −10 °C. Snow on a tree canopy also snows the ground underneath. If [Snow Real Magic](https://modrinth.com/mod/snow-real-magic) is installed, columns where it is keeping a plant alive get filled as well. 
+Works with, if installed (none are required): [Snow Real Magic](https://modrinth.com/mod/snow-real-magic), Streams Reflowing and [TFMG](https://github.com/DrMango14/Create-The_Factory_Must_Grow).
 
-**Rivers.** A dendric-propagating ocean-to-source approach inspired by [TerraFirmaCraft](https://github.com/TerraFirmaCraft/TerraFirmaCraft)'s river generation system. Using the terrain given by the model, rivers are post-processed on top of the region. 
-
-**Lakes** are made similar to rivers, filling depressions elegible for holding water to create deep and vast lakes, or small and contained depending on their area of generation.
-
-**Additional *additions***. I'm a big Create Mod fan, and usually play with [TFMG](https://github.com/DrMango14/Create-The_Factory_Must_Grow). Because `min_y` has been pinned at -192 for deeper oceans, oil wells have been placed at -189. 
-The snow has been made to work with another project of mine called [Snowier Snow](null), which adds snow displacement physics for snow blocks and snow layers, alongside compatibility with the physics engine [Sable](https://github.com/ryanhcode/sable), to work with [Create Aeronautics](https://github.com/Creators-of-Aeronautics/Simulated-Project).
-For compatibility requests, open a discussion. I'm actively looking for testers/helpers on the project as it gets more complex!   
-NOTE THAT THE MODS LISTED ARE NOT REQUIRED AND THEIR EFFECTS WILL ENABLE WHEN THE PAIRED MOD HAS BEEN FOUND!
+I'm actively looking for testers/helpers on the project as it gets more complex!
 
 ## Requirements
 
@@ -279,6 +272,6 @@ Terrain Diffusion and this mod's entire pipeline are by
 
 Terralith by [Stardust Labs](https://modrinth.com/mod/terralith).
 
-MIT, Copyright (c) 2025 Alexander Goslin & Alesrr [LICENSE.txt](LICENSE.txt).
+MIT, Copyright (c) 2025 Alexander Goslin / ARR, Copyright (c) 2026 Alesrr [LICENSE.txt](LICENSE.txt).
 
 <img width="1736" height="939" alt="Screenshot 2026-08-29 150459" src="https://github.com/user-attachments/assets/601bfe55-e662-4c5a-9589-5b8f445086c8" />
